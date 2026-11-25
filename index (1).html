@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tree Rings · Time</title>
+<meta name="description" content="One tree ring for every day. Watch today pass, look back at past days, and keep a timeline of memories and plans.">
+<meta name="theme-color" content="#14100c">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tree Rings">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tree Rings · Time">
+<meta property="og:description" content="One tree ring for every day. Watch today pass, look back at past days, and keep a timeline of memories and plans.">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+<main id="stage">
+  <section class="page on" id="p0" aria-label="Now">
+    <div class="hd"><h1><button type="button" class="hbtn" id="hN" aria-label="About the Now page">Now <small>ⓘ</small></button></h1><p class="cap" id="cap0h"><span>Each ring represents one day.</span><span class="ch">Click a ring to explore a day.</span></p><button type="button" id="momB"></button></div>
+    <div class="fig" id="fig1"><svg class="rings" id="s1" viewBox="-300 -300 600 600" role="group" aria-label="Tree rings. The outer ring is a 24-hour dial with a moving light and your saved moments."></svg><button type="button" class="hint" id="hint" hidden>Save a moment</button><div class="tip" id="tip0" role="tooltip" hidden></div>
+      <div class="plate" id="plate" role="status" aria-live="polite" hidden><div class="rl" id="rl"><span class="rt" id="rT"></span><span id="rDot"> · </span><span class="rf" id="rF"></span></div><div class="rd" id="rD"></div></div><div class="hrng" id="hrng" hidden></div></div>
+    <p class="cap" id="cap0f"><span>Each ring represents one day.</span><span class="ch">Click a ring to explore a day.</span></p>
+    <div class="pn">
+      <div class="view" id="nMain">
+        <div class="clkrow">
+          <button type="button" class="clk" id="clock" aria-label="Current time. Switch between the Day and Hour view"></button>
+          <div class="seg" role="group" aria-label="Dial view"><button type="button" id="dDay" class="on" aria-pressed="true">Day</button><button type="button" id="dHour" aria-pressed="false">Hour</button></div>
+        </div>
+        <button type="button" class="lnk" id="today" aria-label="Open today in the Days page"></button>
+        <div class="bar" id="bar" role="progressbar" aria-label="Today's progress" aria-valuemin="0" aria-valuemax="100"><i id="pf"></i></div>
+        <div class="stats">
+          <button type="button" class="st" data-st="0"><b id="st1"></b><span>rings</span></button>
+          <button type="button" class="st" data-st="1"><b id="st2"></b><span>of today</span></button>
+          <button type="button" class="st" data-st="2"><b id="st3"></b><span>left today</span></button>
+        </div>
+        <div class="rprow" id="rprow"><button type="button" id="fast">Watch a day in 12 seconds</button><button type="button" id="feel">Feel 10 Seconds</button><button type="button" id="rpBack" hidden>Back to Now</button></div>
+      </div>
+      <div class="view ov off" id="nTour" inert>
+        <p class="vtxt" id="tourT" aria-live="polite"></p>
+        <div class="row"><button type="button" id="tPrev">Previous</button><button type="button" id="tNext">Next</button><button type="button" id="tDone">Done</button></div>
+      </div>
+      <div class="view ov off" id="nInfo" inert><h2 class="vt" id="nIT"></h2><div class="vb" id="nIB"></div><div class="row" id="nIA"></div></div>
+      <div class="view ov off" id="nRec" inert>
+        <p class="vtxt" id="rN"></p>
+        <div class="row"><button type="button" id="rPrev">Previous</button><button type="button" id="rNext">Next</button><button type="button" id="rDone">Done</button></div>
+      </div>
+    </div>
+    <div class="scrim" id="scrim" hidden></div>
+    <div class="mom" id="mom" role="dialog" aria-modal="true" aria-label="Save a moment" tabindex="-1" hidden>
+      <div class="mv" id="mAsk">
+        <div class="mtime" id="mTime"></div>
+        <div class="mq">How does time feel right now?</div>
+        <div class="mrow"><button type="button" data-feel="Slow">Slow</button><button type="button" data-feel="Normal">Normal</button><button type="button" data-feel="Fast">Fast</button></div>
+      </div>
+      <div class="mv" id="mDone" role="status" hidden><div class="mbig">Moment saved</div><div class="msub" id="mDoneS"></div></div>
+      <div class="mv" id="mEmpty" hidden><div class="mbig">No moments yet</div><div class="msub">Tap the golden light to save one.</div><div class="mrow"><button type="button" id="eDone">Done</button></div></div>
+      <div class="mv" id="fAsk" hidden>
+        <div class="fq" id="fQ">Can you feel when 10 seconds have passed?</div>
+        <div class="mrow"><button type="button" class="pri" id="fStart" aria-describedby="fQ">Start</button></div>
+        <button type="button" class="lnk" id="fX">Back to Now</button>
+      </div>
+      <div class="mv" id="fRun" hidden><button type="button" id="fStop">Stop</button></div>
+      <div class="mv" id="fRes" hidden>
+        <div class="mv" id="fResT"><div class="mq">Actual time</div><div class="mbig" id="fT"></div><div class="fd"><span class="yw" id="fYw">You were </span><span id="fD"></span></div></div>
+        <div class="mrow"><button type="button" class="pri" id="fAgain" aria-describedby="fResT">Try again</button><button type="button" id="fBack">Back to Now</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p1" aria-label="Days">
+    <div class="hd"><h1><button type="button" class="hbtn" id="hD" aria-label="About the Days page">Days <small>ⓘ</small></button></h1><p class="cap" id="cap1"><span>Each ring represents one day.</span><span class="ch">Click a ring to explore a day.</span></p></div>
+    <div class="fig"><svg class="rings" id="s2" viewBox="-300 -300 600 600" role="group" aria-label="One ring for each day"></svg><div class="lab" hidden></div><div class="tip" id="tip1" role="tooltip" hidden></div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div></div>
+    <div class="pn">
+      <div class="view" id="dMain">
+        <div class="dt"><span class="dtx" id="d2"></span><i class="mk" id="dmk" hidden role="img" aria-label="Pinned day: this day has a note"></i></div>
+        <div class="sub" id="d2s" aria-live="polite"></div>
+        <div class="note" id="dnote"></div>
+        <div class="fb" id="fb">
+          <div class="dq" id="dq">Did today feel fast or slow?</div>
+          <div class="fo" id="fo" role="group" aria-labelledby="dq">
+            <button type="button" data-df="Fast" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="6"/></svg><span class="fl"><b>Fast</b><i>tighter</i></span></button>
+            <button type="button" data-df="Normal" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.5"/></svg><span class="fl"><b>Normal</b><i>even</i></span></button>
+            <button type="button" data-df="Slow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1"/></svg><span class="fl"><b>Slow</b><i>wider</i></span></button>
+          </div>
+          <div class="dlg" id="dlg">Fast days: rings closer. Slow days: rings wider.</div>
+        </div>
+        <div class="row"><button type="button" id="dnb">Add a note</button><button type="button" id="seetl">See in Timeline</button></div>
+        <div class="row nv"><button type="button" id="prev">‹ Earlier day</button><button type="button" id="tod">Today</button><button type="button" id="next">Later day ›</button></div>
+      </div>
+      <div class="view ov off" id="dEntry" inert>
+        <div class="dt"><span class="dtx" id="enD"></span></div>
+        <div class="sub" id="enS"></div>
+        <div class="ecard"><div class="eh"><span>Original note</span><button type="button" class="lnk" id="enEd">Edit</button></div><div class="etx" id="enN" role="button" tabindex="0" aria-expanded="false"></div></div>
+        <p class="eq" id="enQ"></p>
+        <div class="ecard" id="enR"><div class="etx" id="enT" role="button" tabindex="0" aria-expanded="false"></div><div class="emeta"><span id="enM"></span><span class="pg" id="enPg" hidden><button type="button" id="enPv" aria-label="Earlier reflection">‹</button><i id="enCt"></i><button type="button" id="enNx" aria-label="Later reflection">›</button></span></div></div>
+        <div class="row"><button type="button" class="pri" id="enAdd">Add a reflection</button><button type="button" id="enBack">Back</button></div>
+      </div>
+      <div class="view ov off" id="dEdit" inert>
+        <div class="dt"><span class="dtx" id="eD"></span></div>
+        <div class="sub" id="eCtx" hidden></div>
+        <textarea id="nTxt" rows="3" maxlength="90" placeholder="One sentence to remember this day" aria-label="Note for this day"></textarea>
+        <div class="sub" id="nCnt"></div>
+        <div class="row"><button type="button" id="nSave">Save</button><button type="button" id="nCancel">Cancel</button><button type="button" id="nDel" hidden>Delete</button></div>
+      </div>
+      <div class="view ov off" id="dInfo" inert><h2 class="vt" id="dIT"></h2><div class="vb" id="dIB"></div><div class="row" id="dIA"></div></div>
+    </div>
+  </section>
+
+  <section class="page tlp" id="p2" aria-label="Timeline">
+    <div class="hd tw"><h1><button type="button" class="hbtn" id="hT" aria-label="About the Timeline page">Timeline <small>ⓘ</small></button></h1><div class="row" id="flt" role="group" aria-label="Show"></div><button type="button" id="tlAddB">+ Add</button></div>
+    <div id="tlBody" class="tw">
+      <div class="view ov" id="tList">
+        <div class="wnav" id="tPg"><button type="button" id="wp" aria-label="Previous events">Previous</button><button type="button" id="wl" aria-label="Jump to Now"></button><button type="button" id="wn" aria-label="Next events">Next</button></div>
+        <div id="tlRows"><div id="tl"></div></div>
+        <div id="tSlot"><div class="tcard" id="tCard" role="region" aria-label="Event details" aria-live="polite">
+          <div class="cempty" id="cEmpty"><div id="cMsg">Tap an event to see how far it is from today.</div><div class="lgd"><span><i class="m"></i>Memory</span><span><i class="p"></i>Plan</span></div></div>
+          <div class="cbody" id="cBody" hidden>
+            <div class="chead"><div class="cthumb" id="cThumb" hidden></div><div class="ctx"><h2 class="ctt" id="cT"></h2><div class="cdt" id="cD"></div></div></div>
+            <div class="cnote" id="cN" hidden></div>
+            <div class="cwarn" id="cWarn" hidden></div>
+            <div class="crow"><button type="button" class="pri" id="cView">View this day</button><button type="button" id="cRm">Remove</button></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="view ov off" id="tAdd" inert>
+        <div class="form">
+          <input type="text" id="aT" maxlength="60" placeholder="Memory or plan" aria-label="Title">
+          <input type="date" id="aD" aria-label="Date">
+          <div class="row"><button type="button" id="aP">Add a photo</button><div class="thumb" id="aThumb" hidden></div><input type="file" id="aF" accept="image/*" hidden></div>
+          <div class="sub" id="aMsg" aria-live="polite"></div>
+          <div class="row"><button type="button" id="aGo">Add to timeline</button><button type="button" id="aX">Cancel</button></div>
+        </div>
+      </div>
+      <div class="view ov off" id="tInfo" inert><h2 class="vt" id="tIT"></h2><div class="vb" id="tIB"></div><div class="row" id="tIA"></div></div>
+    </div>
+  </section>
+</main>
+<nav aria-label="Pages"></nav>
+</div>
+
+<noscript><p class="nojs">Tree Rings needs JavaScript to draw the rings. Please turn JavaScript on and reload the page.</p></noscript>
+<script src="js/app.js"></script>
+</body>
+</html>

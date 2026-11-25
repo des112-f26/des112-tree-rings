@@ -1,0 +1,377 @@
+/* Tree Rings · Time: styles. One screen per page; every size is in rem, so the whole page scales with the text size.
+   The last section holds the rules for the website (very small and very large screens, no-JavaScript notice). */
+/* Layout: one screen per page, never scrolls. Ring on top (left on wide screens); every detail replaces the panel in place. */
+:root{color-scheme:dark;--bg:#14100c;--card:#241b13;--text:#f3e7d1;--dim:#dccaa6;--line:#86694b;--light:#ffd84a;--glow:#fff3b0;--green:#7d9a4f;--brown:#a07a4e;--hi:#f4deb0;--pin:#fff1cc;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:112.5%;font-size:min(112.5%,max(calc(100vw/17.78),18px));-webkit-text-size-adjust:100%;text-size-adjust:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* a big screen gets larger text everywhere (every size is in rem) */
+@media (min-width:62.5em) and (min-height:46.25em){html{font-size:max(125%,2.2vmin)}}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.3 var(--serif);overflow:hidden;touch-action:manipulation}
+#app{height:100%;display:flex;flex-direction:column;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#stage{flex:1;min-height:0;position:relative}
+.page{position:absolute;inset:0;display:none;overflow:hidden}
+.page.on{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;row-gap:.25rem}
+.page.tlp.on{display:flex;flex-direction:column;align-items:center;gap:.45rem}
+.hd{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:2.3rem}
+h1{margin:0;font-weight:500;font-size:1.2rem;color:var(--dim)}
+.hd>button{min-height:2rem;padding:.15rem .9rem}
+.tw{width:100%;max-width:34rem}
+.fig{grid-row:2;position:relative;min-height:0;min-width:0}
+svg.rings{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pn{grid-row:3;position:relative;width:100%;max-width:30rem;justify-self:center;padding-bottom:.4rem}
+/* the short line that explains the rings: in the header of the Days page, and on the Now page under the ring (in the header when the screen is wide) */
+.cap{margin:0;font-size:.9rem;line-height:1.2;color:var(--text);text-wrap:balance}
+.cap .ch{display:block;color:var(--hi);font-weight:600}
+.hd>.cap{flex:1 1 0;min-width:0;text-align:right}
+#p0.on{grid-template-rows:auto minmax(0,1fr) auto auto}
+#p0 .pn{grid-row:4}
+#cap0f{grid-row:3;text-align:center;justify-self:center;max-width:30rem}
+#cap0h{display:none}
+.view{display:flex;flex-direction:column;align-items:center;gap:.5rem;width:100%}
+.view.ov{position:absolute;inset:0;overflow:hidden;justify-content:center}
+.view.off{visibility:hidden;pointer-events:none}
+.view.nt .vt{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lab{position:absolute;left:0;top:0;background:var(--card);border:1px solid var(--light);border-radius:999px;padding:.2rem .8rem;white-space:nowrap;pointer-events:none;font-size:1.05rem}
+/* the preview of a pinned day: its date and the start of its note */
+.tip{position:absolute;left:0;top:0;z-index:4;max-width:min(17rem,calc(100% - 8px));background:var(--card);border:1px solid var(--hi);border-radius:12px;padding:.35rem .65rem .4rem;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.6);text-align:left;line-height:1.25}
+.tip b{display:block;font-weight:600;font-size:1.1rem;color:var(--text)}
+.tip span{display:block;font-size:1.05rem;color:var(--dim);overflow-wrap:anywhere}
+/* a short message over the foot of the ring (it takes no room from the panel, so nothing moves when it appears) */
+.toast{position:absolute;left:50%;bottom:.2rem;transform:translateX(-50%);z-index:5;width:max-content;max-width:calc(100% - 8px);background:var(--card);border:1px solid var(--hi);border-radius:16px;padding:.3rem .9rem;font-size:1.05rem;line-height:1.2;color:var(--text);text-align:center;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.6)}
+.hint{position:absolute;left:0;top:0;z-index:2;background:var(--card);border-color:var(--light);padding:.2rem .85rem;min-height:2.1rem;color:var(--text);white-space:nowrap;font-size:1.05rem;box-shadow:0 0 14px rgba(255,216,74,.22)}
+.scrim{position:absolute;inset:0;z-index:5;background:rgba(10,7,4,.64)}
+.mom{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;width:min(100%,max(calc(var(--ring,260px)*.92),15rem),22rem);background:var(--card);border:1px solid var(--light);border-radius:18px;padding:.7rem .6rem;text-align:center;box-shadow:0 0 28px rgba(255,216,74,.18);outline:none}
+.mv{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.mtime{font-size:1.9rem;line-height:1;letter-spacing:.02em}
+.mq{font-size:1.05rem;line-height:1.2;color:var(--dim)}
+.mrow{display:flex;gap:.4rem;width:100%}
+.mrow button{flex:1;min-width:0;min-height:2.7rem;padding:.2rem .1rem;border-radius:12px;color:var(--text)}
+.mrow button:disabled{color:var(--dim)}
+.mbig{font-size:1.7rem;line-height:1.1;overflow-wrap:anywhere}
+.msub{font-size:1rem;color:var(--dim);overflow-wrap:anywhere}
+/* the record shown in the middle of the ring; it is sized in JS so it always sits inside the outer ring */
+.plate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:max-content;max-width:var(--pw,16rem);padding:.45rem .65rem;text-align:center;background:var(--card);border:1px solid rgba(220,202,166,.5);border-radius:16px;font-size:var(--pf,1.05rem)}
+.plate.tight{padding:.3rem .5rem}
+.rl{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.4em}
+.rt{font-size:1.4em;line-height:1.15;letter-spacing:.01em}
+.rf{line-height:1.2}
+.rl.two{flex-direction:column;align-items:center}
+.rl.two #rDot{display:none}
+.rd{color:var(--dim);font-size:.9em;line-height:1.2;margin-top:.1rem}
+/* the four dial marks are drawn large inside the ring, with a dark halo so they stay readable over the rings; the Hour view also names its hour in the middle */
+.dial .hr{font-weight:600;font-variant-numeric:lining-nums;stroke:#14100c;stroke-linejoin:round;paint-order:stroke;letter-spacing:.02em}
+.hrng{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;white-space:nowrap;padding:.28em .55em;border-radius:.7em;background:var(--card);border:1px solid rgba(220,202,166,.5);color:var(--text);font-size:1.2rem;line-height:1.1;letter-spacing:.02em;font-variant-numeric:lining-nums}
+.ring{fill:none}.ring.tap{transition:stroke-width .25s,stroke .25s,opacity .25s}
+.hit{fill:none;stroke:transparent;cursor:pointer}
+.lhit{cursor:pointer;outline:none}.lhit:focus-visible{stroke:var(--text);stroke-width:2}
+/* a pinned day: a bright dot with a dark edge (a solid dot, so it never looks like the glowing band of the chosen ring); its large invisible circle is the tap area */
+.pin{cursor:pointer;outline:none}
+.pin .ph{fill:transparent;stroke:none}
+.pin .pd{fill:var(--pin);stroke:#14100c;stroke-width:2px;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;transition:transform .15s}
+.pin .pg{fill:none;stroke:var(--pin);stroke-width:1.5px;vector-effect:non-scaling-stroke;opacity:0;pointer-events:none}
+.pin.on .pg{opacity:.85}
+.pin:focus-visible .pd{transform:scale(1.4);stroke:var(--text)}
+button,input,textarea{font:inherit;font-size:1rem;color:var(--text)}
+button{background:none;border:1px solid var(--line);border-radius:999px;padding:.35rem 1rem;min-height:2.6rem;color:var(--text);font-size:1.1rem;cursor:pointer;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--dim);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+::placeholder{color:#c4b18c;opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.hbtn{border:0;color:var(--dim);font-size:1.2rem;padding:.1rem .5rem;min-height:2.3rem;border-radius:10px}.hbtn small{font-size:.9rem}
+.clkrow{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%}
+.clk{flex:0 1 auto;min-width:0;white-space:nowrap;border:0;padding:0 .5rem;min-height:0;border-radius:12px;color:var(--text);font-size:2.5rem;line-height:1.05;letter-spacing:.02em}
+.clk small{font-size:.42em;color:var(--dim);letter-spacing:0}
+/* the small Day / Hour switch beside the time: cream marks the view that is showing (gold stays for the current time) */
+.seg{display:flex;flex:none;border:1px solid var(--line);border-radius:999px}
+.seg button{border:0;border-radius:0;min-height:calc(2.1rem - 2px);padding:.15rem .62rem;font-size:.95rem;line-height:1.1;color:var(--dim)}
+.seg button:first-child{border-radius:999px 0 0 999px}
+.seg button:last-child{border-radius:0 999px 999px 0}
+.seg button.on{background:var(--text);color:var(--bg)}
+/* the time shrinks a little on a narrow panel so the switch always fits beside it */
+#nMain{container-type:inline-size}
+@media (max-width:22.4375em){.clk{font-size:2.1rem}}
+@supports (width:1cqw){.clk{font-size:clamp(1.8rem,13.4cqw,2.5rem)}}
+.lnk{border:0;font-size:1.15rem;padding:.2rem .7rem;min-height:2rem;border-radius:10px;text-decoration:underline dotted;text-underline-offset:4px}
+.bar{height:5px;background:var(--line);border-radius:3px;width:100%;overflow:hidden;pointer-events:none}
+.bar i{display:block;height:100%;background:var(--light);width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;width:100%}
+.rprow{display:flex;gap:.5rem;justify-content:center;align-items:center;width:100%}
+#fast{border-radius:20px;font-size:1rem;line-height:1.15;padding:.3rem .85rem;text-wrap:balance}
+#fast.run{min-width:6.6rem}
+#feel{flex:0 0 auto;white-space:nowrap;font-size:.9rem;min-height:2.2rem;padding:.25rem .8rem}
+/* Feel 10 Seconds: a calm card (cream edge, never gold), then only a round Stop button; while it runs the clock, the light and the bar are hidden */
+.mom.calm{border-color:var(--dim);box-shadow:0 10px 32px rgba(0,0,0,.5)}
+.mom.bare{width:auto;padding:0;background:none;border:0;box-shadow:none}
+.scrim.lite{background:rgba(10,7,4,.4)}
+.fq{font-size:1.2rem;line-height:1.2;color:var(--text);text-wrap:balance}
+.fd{font-size:1.15rem;line-height:1.2;color:var(--text);text-wrap:balance}
+button.pri,.mrow button.pri{background:var(--text);border-color:var(--text);color:var(--bg)}
+#fAsk .mrow,#fRes .mrow{justify-content:center}
+#fStart{flex:0 1 12rem}
+#fX{min-height:2.4rem}
+#fStop{--d:clamp(6.4rem,calc(var(--ring,0px)*.2),9rem);width:var(--d);height:var(--d);padding:0;border-radius:50%;font-size:1.5rem;color:var(--text);background:var(--card);border:2px solid var(--dim)}
+/* on a very small ring the card is packed tighter and the Stop button is a little smaller */
+.mom.calm.tight:not(.bare){padding:.5rem}
+.mom.calm.tight .mv{gap:.25rem}
+.mom.calm.tight .fq{font-size:1.1rem}
+.mom.calm.tight .mq{font-size:1rem}
+.mom.calm.tight .mbig{font-size:1.5rem}
+.mom.calm.tight .fd{font-size:1.05rem}
+.mom.calm.tight .mrow button{min-height:2.4rem}
+.mom.tight .mrow button{font-size:1rem}
+.mom.calm.tight #fX{min-height:2.1rem}
+.mom.calm.tight .yw{display:none}
+.mom.calm.tight #fStop{--d:5.6rem}
+#p0.feel .clkrow,#p0.feel #bar{visibility:hidden}
+#p0.feel [data-lg]{display:none}
+.st{background:var(--card);border-radius:12px;padding:.3rem .2rem;color:var(--text);min-height:3.2rem}
+.st b{display:block;font-size:clamp(1.1rem,6.6vw,1.4rem);font-weight:500;line-height:1.1;white-space:nowrap}.st span{font-size:1rem;color:var(--dim)}
+/* Days: the date is the largest text on the panel; the dot beside it is the same pinned-day dot as on the rings */
+.dt{display:flex;align-items:center;justify-content:center;min-height:2.1rem}
+.dtx{font-size:1.8rem;line-height:1.15;white-space:nowrap}
+.dtx.pop{animation:pop .4s ease-out}
+@keyframes pop{from{opacity:.25;transform:translateY(-.2rem)}to{opacity:1;transform:none}}
+.mk{display:inline-block;flex:none;width:.8rem;height:.8rem;border-radius:50%;background:var(--pin);box-shadow:0 0 0 2px #14100c,0 0 0 3.5px rgba(255,241,204,.6);margin-left:.7rem}
+.sub{color:var(--dim);text-align:center;font-size:1.08rem;line-height:1.25}
+.note{width:100%;min-height:calc(3*1.3em + .9rem);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.45rem .75rem;font-size:1.2rem;line-height:1.3;color:var(--text);text-align:left;display:-webkit-box;-webkit-line-clamp:var(--nl,3);-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.note.empty{color:var(--dim)}
+textarea,input[type=text],input[type=date]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.45rem .75rem;font-size:1.15rem;line-height:1.3;resize:none}
+/* "Did today feel fast or slow?": three answers, each with a tiny picture of how close its rings sit (so the answer is never told by colour alone) and a line that names what it does */
+.fb{display:flex;flex-direction:column;align-items:center;gap:.3rem;width:100%}
+.dq{font-size:1.1rem;line-height:1.2;color:var(--text);text-align:center}
+.fo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;width:100%}
+.fo button{display:flex;align-items:center;justify-content:center;gap:.4rem;min-width:0;padding:.2rem .25rem;border-radius:12px}
+.fo svg{flex:none;width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.4}
+@media (max-width:22.4375em),(min-aspect-ratio:1/1) and (min-width:35.5em) and (max-width:56.25em){.fo svg{width:1.1rem;height:1.1rem}.fo button{gap:.25rem;padding:.2rem .1rem}}
+/* each answer also says what it does to the rings, in words, so its meaning never rests on the icon or on colour alone */
+.fo .fl{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.05;text-align:left}
+.fo .fl b{font-weight:400}
+.fo .fl i{font-style:normal;font-size:.8rem;opacity:.88;white-space:nowrap}
+#dMain{gap:.4rem}
+/* the two buttons, and the three day-to-day buttons, each share one line */
+#dMain .row{flex-wrap:nowrap;gap:.4rem;width:100%}
+#dMain .row button{flex:0 1 auto;min-width:0;padding:.3rem .8rem;white-space:nowrap;font-size:clamp(1.05rem,5.9vw,1.1rem)}
+#dMain .nv button{flex:1 1 auto;padding:.3rem .4rem}
+#tod{flex:0 1 auto}
+.fo button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.dlg{font-size:.98rem;line-height:1.2;color:var(--dim);text-align:center;text-wrap:balance}
+/* the full entry of a pinned day: the note as it was first written, then what has changed since */
+.ecard{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.3rem .75rem .4rem;text-align:left}
+.eh{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:1.6rem;font-size:.85rem;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.eh .lnk{font-size:1rem;letter-spacing:0;text-transform:none;min-height:1.7rem;padding:0 .4rem}
+.etx{font-size:1.2rem;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+/* on a roomy landscape screen the Days panel is taller, so a whole note and a whole reflection fit in the entry (the day itself stays centred) */
+@media (min-aspect-ratio:1/1) and (min-width:35.5em) and (min-height:43.75em){
+  #p1 .pn{min-height:min(34rem,96%);display:flex;flex-direction:column;justify-content:center}
+}
+/* a text that is cut short shows a small arrow and can be tapped to read all of it */
+.ecard.cl{cursor:pointer}
+#dEntry.xn #enT,#dEntry.xr #enN{display:none}
+.ecard.cl .eh span:after{content:" ▾"}
+.ecard.cl.ex .eh span:after{content:" ▴"}
+#enR.cl #enM:after{content:" ▾"}
+#enR.cl.ex #enM:after{content:" ▴"}
+.etx:focus-visible{outline:2px solid var(--dim);outline-offset:2px;border-radius:6px}
+#dEntry.c1 .sub{display:none}
+#dEntry.c2{gap:.2rem}
+#dEntry.c2 .ecard{padding:.2rem .65rem .25rem}
+#dEntry.c2 .eh{min-height:1.4rem}
+#dEntry.c2 .eq{font-size:1.1rem}
+#dEntry.c2 .emeta{min-height:1.7rem}
+#dEntry.c2 .row button{min-height:2.3rem}
+#dEntry.c2 .dt{min-height:1.6rem}
+#dEntry.c2 .dtx{font-size:1.5rem;line-height:1.1}
+#enN{-webkit-line-clamp:var(--nn,3)}
+#enT{-webkit-line-clamp:var(--nr,2)}
+.etx.none{color:var(--dim)}
+/* the reflection editor: the question is the heading, with the original note kept in view above the box */
+.dt.q{min-height:0}
+.dt.q .dtx{font-size:1.4rem;line-height:1.15;text-align:center;text-wrap:balance}
+#eCtx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.eq{margin:0;font-size:1.2rem;line-height:1.2;text-align:center;color:var(--text);text-wrap:balance}
+.emeta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:1.9rem;color:var(--dim);font-size:1rem}
+.pg{display:flex;align-items:center;gap:.2rem}
+.pg button{min-height:1.9rem;width:2rem;padding:0;border-radius:50%;font-size:1.2rem;line-height:1}
+.pg i{font-style:normal;min-width:2.2rem;text-align:center}
+#enA{flex:0 1 auto}
+.vt{margin:0;font-weight:500;font-size:1.3rem;text-align:center}
+.vb p,.vtxt{margin:.2rem 0;font-size:1.05rem;line-height:1.3;text-align:center}
+.vtxt{font-size:1.15rem}
+.vb p{font-size:var(--ip,1.05rem)}
+/* ---------- Timeline: date tiles, the line to Now, and one card under the list ---------- */
+/* the header wraps: the title and + Add on one row, the filter chips on the next (a short landscape screen puts all three on one row) */
+#p2 .hd{flex-wrap:wrap;row-gap:.45rem}
+#flt{order:3;flex:1 0 100%;justify-content:center}
+#flt button{min-height:2.3rem}
+.wnav{display:flex;align-items:center;gap:.5rem;width:100%}
+.wnav button{flex:none;min-width:0;padding:.2rem .85rem;font-size:1.05rem}
+#tPg{height:2.3rem}
+#wl{flex:1 1 0;min-width:0;height:100%;overflow:hidden;font-size:.92rem;line-height:1.05;white-space:normal;text-wrap:balance;color:var(--text);border:0;border-radius:10px;padding:0 .3rem;text-decoration:underline dotted;text-underline-offset:4px}
+#tlBody{flex:1;min-height:0;position:relative}
+/* the list, then the open space under it (--res is kept free for the card, so the card always fits) */
+#tList{justify-content:flex-start;gap:.4rem;--res:10.5rem}
+#tlRows{width:100%;flex:none}
+#tSlot{width:100%;flex:1 1 0;min-height:var(--res);overflow:hidden}
+/* the line sits at --lx; the gap to Now is written to its left, the rows start to its right */
+#tl{--lx:2.4rem;position:relative;width:100%;padding-left:3.1rem;display:flex;flex-direction:column;gap:.3rem}
+#tl:before{content:"";position:absolute;left:calc(var(--lx) - 1px);top:.4rem;bottom:.4rem;width:2px;background:var(--line)}
+.evr,.nowrow{position:relative;z-index:1;display:flex;align-items:center;gap:.65rem;width:100%;height:3.3rem;padding:.25rem .45rem .25rem .4rem;border-radius:12px;border:1px solid transparent;text-align:left;color:var(--text);flex:none}
+.evr:before,.nowrow:before{content:"";position:absolute;left:calc(var(--lx) - 3.1rem - .3rem - 1px);top:50%;width:.6rem;height:.6rem;margin-top:-.3rem;border-radius:50%;background:var(--c)}
+.evr.sel{border-color:var(--hi);background:var(--card)}
+.evr.sel:before{left:calc(var(--lx) - 3.1rem - .4rem - 1px);width:.8rem;height:.8rem;margin-top:-.4rem;box-shadow:0 0 0 3px rgba(244,222,176,.4)}
+/* the date tile: a small month above a large day, in the memory (brown) or plan (green) colour */
+.dtl{flex:0 0 2.6rem;height:2.6rem;border-radius:9px;background:var(--c);color:#14100c;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-variant-numeric:lining-nums}
+.dtl i{font-style:normal;font-size:.72rem;font-weight:600;letter-spacing:.09em;margin-bottom:.1rem}
+.dtl b{font-size:1.5rem;font-weight:600}
+.et{min-width:0;flex:1 1 auto;display:flex;flex-direction:column}
+.et b{font-weight:500;font-size:1.2rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.et small{color:var(--dim);font-size:1.02rem;line-height:1.2}
+.nowrow{color:var(--light);--c:#fff3b0}
+.nowrow:before{left:calc(var(--lx) - 3.1rem - .45rem - 1px);width:.9rem;height:.9rem;margin-top:-.45rem;box-shadow:0 0 14px 6px rgba(255,216,74,.7)}
+.nowrow .dtl{background:none;border:2px solid var(--light);color:var(--light)}
+.nowrow .et b{color:var(--light)}
+.chev{margin-left:auto;color:var(--dim);font-size:1.4rem;line-height:1}
+/* the lit stretch of line from the chosen event to Now, with the gap written beside it; an arrow shows that it carries on past this page */
+#tlHi{position:absolute;z-index:0;left:calc(var(--lx) - 2px);width:4px;border-radius:2px;background:var(--light);box-shadow:0 0 8px rgba(255,216,74,.5);pointer-events:none}
+#tlHi.up:after,#tlHi.dn:before{content:"";position:absolute;left:50%;margin-left:-6px;border-left:6px solid transparent;border-right:6px solid transparent}
+#tlHi.up:after{top:0;border-bottom:8px solid var(--light)}
+#tlHi.dn:before{bottom:0;border-top:8px solid var(--light)}
+#tlGap{position:absolute;z-index:2;left:0;width:calc(var(--lx) - .5rem);transform:translateY(-50%);text-align:right;line-height:1.05;pointer-events:none;color:var(--glow);font-variant-numeric:lining-nums}
+#tlGap b{display:block;font-size:1.1rem;font-weight:600}
+#tlGap span{display:block;font-size:.8rem;color:var(--dim)}
+/* the card for the chosen event; it is as tall as what it holds, up to the open space under the list */
+.tcard{--c:var(--line);width:100%;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:.55rem .7rem .6rem .75rem;display:flex;flex-direction:column;gap:.3rem;text-align:left}
+.tcard.tight{padding:.35rem .6rem .4rem .65rem;gap:.15rem}
+.tcard.tight .cbody{gap:.15rem}
+.cempty{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:.4rem 0;color:var(--dim);font-size:1.1rem;line-height:1.3;text-align:center;text-wrap:balance}
+.lgd{display:flex;gap:1rem;font-size:1rem}
+.lgd i{display:inline-block;width:.7rem;height:.7rem;border-radius:3px;margin-right:.35rem;vertical-align:-.05rem}
+.lgd .m{background:#a07a4e}.lgd .p{background:#7d9a4f}
+.cbody{display:flex;flex-direction:column;gap:.3rem}
+.chead{display:flex;gap:.6rem;align-items:flex-start}
+.cthumb{flex:0 0 2.8rem;height:2.8rem;border-radius:8px;background:center/cover var(--bg)}
+.ctx{min-width:0;flex:1}
+.ctt{margin:0;font-weight:500;font-size:1.3rem;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--tl,2);overflow:hidden;overflow-wrap:anywhere}
+.cdt{color:var(--dim);font-size:1.08rem;line-height:1.25;margin-top:.1rem}
+.cnote{border-left:2px solid var(--line);padding-left:.6rem;font-size:1.15rem;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--nl,4);overflow:hidden;overflow-wrap:anywhere}
+.cwarn{color:var(--dim);font-size:1rem;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--wl,3);overflow:hidden}
+.crow{display:flex;gap:.5rem;margin-top:.15rem}
+.crow button{min-height:2.4rem;padding:.2rem .6rem;font-size:1.05rem;white-space:nowrap}
+#cView{flex:1 1 0;min-width:0}
+#cRm{flex:none}
+.form{display:flex;flex-direction:column;gap:.5rem;width:100%;align-items:center}
+.thumb{width:2.6rem;height:2.6rem;border-radius:8px;background:center/cover var(--card)}
+nav{flex:none;display:flex;gap:.5rem;justify-content:center;padding:.4rem 0 .5rem;border-top:1px solid var(--line)}
+nav button{flex:1;max-width:9rem;border-radius:12px;min-height:2.6rem;font-size:1.15rem}
+nav button.on{color:var(--bg);background:var(--text);border-color:var(--text)}
+@media (min-aspect-ratio:1/1) and (min-width:35.5em){
+  .page.on:not(.tlp){grid-template-columns:minmax(0,1fr) clamp(16rem,36%,22rem);grid-template-rows:auto minmax(0,1fr);column-gap:1.2rem}
+  .page:not(.tlp) .fig{grid-row:2;grid-column:1}
+  .page:not(.tlp) .pn{grid-row:2;grid-column:2;align-self:center}
+  /* on a wide screen the line under the Now ring moves up into the header, where there is room for it */
+  #p0.on{grid-template-rows:auto minmax(0,1fr)}
+  #p0 .pn{grid-row:2}
+  #cap0f{display:none}
+  #cap0h{display:block;flex:1 1 0;min-width:0;text-align:center}
+}
+/* on a short phone the second button costs a line, so the Now panel spaces itself a little closer and the ring keeps its size */
+@media (max-aspect-ratio:1/1) and (max-height:45em),(max-width:35.499em) and (max-height:45em){
+  #nMain{gap:.35rem}
+  #p0 .pn{padding-bottom:.2rem}
+}
+/* a phone held sideways is very short: the Now panel packs a little tighter so it still fits above the bottom bar */
+@media (min-aspect-ratio:1/1) and (min-width:35.5em) and (max-height:21.25em){
+  #nMain{gap:.2rem}
+  #nMain .clk{font-size:2rem}
+  #today{min-height:1.7rem;padding-top:0;padding-bottom:0}
+  #nInfo .vb p{font-size:var(--ip,.9rem);line-height:1.2;margin:.1rem 0}
+}
+/* a short landscape screen: the whole header on one row, the list with its pager on the left and the card on the right */
+@media (min-aspect-ratio:1/1) and (min-width:35.5em) and (max-height:35em){
+  #p2 .hd{flex-wrap:nowrap}
+  #flt{order:0;flex:0 1 auto}
+  #tList{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:.9rem;row-gap:.4rem;align-items:start;justify-content:stretch}
+  #tPg{grid-column:1;grid-row:1}
+  #tlRows{grid-column:1;grid-row:2;min-height:0}
+  #tSlot{grid-column:2;grid-row:1/3;min-height:0;height:100%}
+  #tAdd .form{display:grid;grid-template-columns:1fr 1fr;gap:.4rem .6rem;align-items:center}
+  #tAdd .form>.row:last-child{grid-column:1/-1}
+  /* Days, sideways on a short screen: the panel may use the height beside the title too, the date steps down a little, the note and the bottom bar shrink and each row of buttons stays on one line, so none slips behind the bottom bar */
+  #p1 .hd{grid-row:1;grid-column:1}
+  #p1 .pn{grid-row:1/3}
+  nav{padding:.25rem 0 .3rem}
+  nav button{min-height:2.3rem}
+  #dMain{gap:.3rem}
+  #dMain .dt{min-height:1.7rem}
+  #dMain .dtx{font-size:1.45rem;line-height:1.1}
+  #dMain .sub,#dMain .dlg{display:none}
+  #dMain .note{--nl:2;font-size:1.1rem;padding:.3rem .65rem;min-height:calc(2*1.3em + .6rem)}
+  #dMain .dq{font-size:1.05rem}
+  #dMain .row{flex-wrap:nowrap;gap:.35rem}
+  #dMain .row button{flex:0 1 auto;min-width:0;padding:.25rem .65rem;white-space:nowrap;min-height:2.3rem;font-size:1.02rem}
+  #dMain .fo button{min-height:2.3rem}
+  #dMain .nv button{flex:1 1 auto}
+}
+/* a phone held sideways, as short as it gets: the note keeps one line */
+@media (min-aspect-ratio:1/1) and (min-width:35.5em) and (max-height:21.25em){
+  #dMain .note{--nl:1;min-height:calc(1.3em + .6rem)}
+  #dMain .row button,#dMain .fo button{min-height:2.1rem}
+}
+/* Days on a short phone held upright: the panel gives up the legend line, then the age line and a note line, so the ring keeps a good size */
+@media (max-aspect-ratio:1/1) and (max-height:48.75em),(max-width:35.499em) and (max-height:48.75em){
+  #dMain{gap:.3rem}
+  #dMain .dlg{display:none}
+  #dMain .note{--nl:2;min-height:calc(2*1.3em + .9rem)}
+  #dMain .row button,#dMain .fo button{min-height:2.45rem}
+}
+@media (max-aspect-ratio:1/1) and (max-height:43.75em),(max-width:35.499em) and (max-height:43.75em){
+  #dMain .sub{display:none}
+  #dMain .dt{min-height:1.8rem}
+  #dMain .dtx{font-size:1.7rem}
+  #dMain .note{font-size:1.1rem;padding:.3rem .65rem;min-height:calc(2*1.3em + .6rem)}
+  #dMain .dq{font-size:1.05rem}
+  #dMain .row button,#dMain .fo button{min-height:2.3rem}
+}
+/* colour feedback only where a real pointer exists; nothing depends on it */
+@media (hover:hover) and (pointer:fine){
+  button:hover:not(:disabled):not(.on):not(.pri):not(.sel):not(.nowrow){color:var(--text);border-color:var(--dim)}
+  .clk:hover,.hbtn:hover,.lnk:hover{background:var(--card)}
+  .evr:hover:not(.sel){border-color:var(--line)}
+  .nowrow:hover{border-color:var(--line);color:var(--light)}
+}
+@media (prefers-reduced-motion:reduce){.ring.tap,.pin .pd{transition:none}.dtx.pop{animation:none}}
+
+/* ================= For the website ================= */
+
+/* Text size: the page follows the browser's own "font size" setting (the html rule at the top of this file). On a narrow screen the text stops
+   growing where the smallest layout (17.8 text-heights wide) would no longer fit the width, so a larger text size never makes the page scroll
+   sideways; at the normal size this changes nothing (the text stays at 18px on every screen, and a big screen enlarges it further below). */
+
+/* the notice shown only when JavaScript is switched off */
+.nojs{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;margin:0;padding:2rem;background:var(--bg);color:var(--text);font-size:1.3rem;line-height:1.3;text-align:center}
+
+/* a very wide screen: the ring and its panel stay together in the middle of the window instead of drifting to its two edges */
+@media (min-width:62.5em) and (min-height:46.25em){
+  #app{max-width:calc(100vh*1.8 + 2rem);margin-left:auto;margin-right:auto}
+}
+
+/* A window smaller than the smallest layout this page was made for (a very small phone, a short window, or a browser zoomed in a long way):
+   the page keeps that smallest layout and the window scrolls, so nothing is ever cut off, and the bottom bar stays in reach.
+   Upright, or narrower than 568px (the page then stacks like on a phone): the smallest layout is 320 x 540, so it only scrolls up and down
+   (sideways too, below 320px wide). Sideways, 568px wide or more: the smallest layout is 568 x 300.
+   These are sizes at the normal text size; a larger text size in the browser makes them larger, the same way it makes the page larger.
+   The thresholds are a hair above the smallest sizes, so a window of exactly that size never shows a scroll bar. */
+@media (max-width:20.05em),(max-aspect-ratio:1/1) and (max-height:34em),(max-width:35.499em) and (max-height:34em){
+  html{overflow:auto}
+  body{overflow:visible}
+  #app{min-width:17.77rem;min-height:30rem}
+  nav{position:sticky;bottom:0;z-index:20;background:var(--bg)}
+}
+@media (min-aspect-ratio:1/1) and (min-width:35.5em) and (max-height:18.75em){
+  html{overflow:auto}
+  body{overflow:visible}
+  #app{min-height:16.65rem}
+  nav{position:sticky;bottom:0;z-index:20;background:var(--bg)}
+}
