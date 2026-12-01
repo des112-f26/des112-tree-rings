@@ -1,54 +1,798 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DES 112 Tree Rings</title>
-<meta name="description" content="Project website for the DES 112 Tree Rings app. A temporary home page with a link to the live demo.">
+<title>Tree Rings · Kinyeung Huang</title>
+<meta name="description" content="Tree Rings, a DES 112 project by Kinyeung Huang. Save one moment from your day, then tap a tree ring to look back on it.">
 <meta name="theme-color" content="#14100c">
 <meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tree Rings · Designed by Kinyeung Huang">
+<meta property="og:description" content="Save one moment from your day, then tap a tree ring to look back on it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314100c'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23a07a4e' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%237d9a4f' stroke-width='4'/%3E%3Ccircle cx='49' cy='16' r='5' fill='%23ffd84a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
 <style>
-  :root { color-scheme: dark; --bg: #14100c; --text: #f3e7d1; --dim: #dccaa6; --gold: #ffd84a; --serif: Georgia, "Times New Roman", serif; }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
-  main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 2rem 1.5rem; text-align: center; }
-  .rings { width: min(9rem, 40vw); height: auto; }
-  .course { margin: 0; color: var(--dim); font-size: 1rem; letter-spacing: .14em; text-transform: uppercase; }
-  h1 { margin: 0; font-size: clamp(2.4rem, 9vw, 3.6rem); font-weight: 600; line-height: 1.1; }
-  .lead { margin: 0; max-width: 30rem; color: var(--dim); font-size: clamp(1.1rem, 3.6vw, 1.3rem); }
-  .btn { display: inline-block; margin-top: .75rem; padding: .85rem 2.2rem; border-radius: 999px; background: var(--gold); color: #14100c; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
-  .btn:hover { background: #ffe680; }
-  .btn:focus-visible { outline: 3px solid #f4deb0; outline-offset: 4px; }
-  .note { margin: 1.25rem 0 0; max-width: 28rem; color: var(--dim); font-size: .95rem; }
-  /* a short, wide window (a phone held sideways): the ring moves to the left so the button stays in view */
-  @media (max-height: 30rem) and (min-width: 36rem) {
-    main { display: grid; grid-template-columns: auto minmax(0, 28rem); column-gap: 2rem; row-gap: .4rem; justify-content: center; align-content: center; padding: 1rem 1.5rem; text-align: left; }
-    .rings { grid-column: 1; grid-row: 1 / 6; width: 8rem; }
-    main > :not(.rings) { grid-column: 2; }
-    h1 { font-size: 2.4rem; }
-    .lead { font-size: 1.1rem; }
-    .btn { justify-self: start; margin-top: .25rem; padding: .6rem 2rem; }
-    .note { margin-top: .4rem; }
-  }
+/* VOICE: calm, warm and plain, like a student's field notebook about time.
+   IDEA: a tree cross-section. The page grows outward from the icon at its heart, one ring per section.
+   PICTURE: the Tree Rings icon as the heartwood of a huge, faint cross-section that fills the first screen.
+   COLOUR and TYPE: the app's own: bark black, cream text, bark brown, leaf green, one gold "now" accent. Cormorant Garamond, set large.
+   LAYOUT: centred title card like the PDF, then calm bands up to 1180px; interviews as rows, lists drawn like the app's timeline. */
+:root{
+  color-scheme:dark;
+  --bg:#14100c; --bg2:#18130e; --card:#241b13; --card2:#2b2118;
+  --ink:#f3e7d1; --dim:#dccaa6; --mute:#bba887; --line:#86694b; --line2:rgba(134,105,75,.42);
+  --brown:#a07a4e; --green:#7d9a4f; --gold:#ffd84a; --glow:#fff3b0;
+  --serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --mark:clamp(150px,min(21vw,26vh),232px); --pt:clamp(28px,min(6vw,7vh),84px);
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 20px/1.55 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.18em}
+p{margin:0 0 .75em;max-width:34em}
+h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(38px,4.6vw,54px);margin:.05em 0 .4em}
+h3{font-size:clamp(26px,2.4vw,30px);line-height:1.15}
+h4{font-size:24px;line-height:1.2}
+ul,ol{margin:0;padding:0;list-style:none}
+code{font:inherit;font-style:italic;color:var(--dim);white-space:nowrap}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--gold);color:var(--bg);padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.lbl{margin:0 0 6px;font-size:18px;font-style:italic;color:var(--green)}
+.small{font-size:17px;color:var(--mute)}
+
+/* buttons, as in the app: pills with a thin line; gold for the main action */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;white-space:nowrap;min-height:52px;padding:.2em 1.3em;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 21px/1.1 var(--serif);text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:var(--card);border-color:var(--dim)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#14100c}
+.btn.gold:hover{background:#ffe680;border-color:#ffe680}
+.btn.big{min-height:60px;font-size:23px;padding:.2em 1.6em}
+.btn svg{width:.75em;height:.75em;flex:none}
+.btn:focus-visible{border-radius:999px}
+
+/* top bar */
+.top{position:relative;z-index:10;background:rgba(20,16,12,.94);border-bottom:1px solid var(--line2)}
+.nav{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(4vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;font-size:25px;font-weight:600;text-decoration:none;flex:none}
+.brand svg{width:34px;height:34px}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;width:100%;margin:0 -10px}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--dim);font-size:19px;text-decoration:none;white-space:nowrap}
+.links a:hover,.links a.on{color:var(--ink);background:var(--card)}
+.bar{display:none}
+@media (min-width:900px){
+  .top{position:sticky;top:0;backdrop-filter:blur(8px)}
+  .nav{flex-wrap:nowrap}
+  .links{width:auto;margin:0 0 0 auto}
+  .bar{display:block;position:absolute;left:0;right:0;bottom:-1px;height:2px}
+  .bar span{display:block;height:100%;background:var(--gold);box-shadow:0 0 10px rgba(255,216,74,.6);transform-origin:0 50%;transform:scaleX(0)}
+}
+
+/* 1 · hero: the icon is the heartwood of a big cross-section */
+.hero{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding:var(--pt) max(5vw,16px) clamp(64px,8vw,110px)}
+.trunk{position:absolute;left:50%;top:calc(var(--pt) + var(--mark) / 2);width:calc(var(--mark) * 13);height:calc(var(--mark) * 13);transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+.hero::before{content:"";position:absolute;left:50%;top:calc(var(--pt) + var(--mark) / 2);width:calc(var(--mark) * 4.5);height:calc(var(--mark) * 4.5);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,216,74,.09),rgba(160,122,78,.05) 50%,transparent);z-index:-1}
+.mark-lg{width:var(--mark);height:var(--mark);margin:0 auto clamp(14px,3vh,26px);overflow:visible}
+.mark-lg .halo{transform-box:fill-box;transform-origin:center;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
+.course{margin:0 auto 4px;color:var(--dim);font-size:18px;letter-spacing:.14em}
+.wordmark{font-size:clamp(62px,min(10.5vw,15vh),124px);line-height:.95;font-weight:600;letter-spacing:-.01em}
+.by{margin:.4em auto .7em;font-size:clamp(21px,2vw,25px);font-style:italic;color:var(--dim)}
+.pitch{margin:0 auto 1.1em;max-width:30ch;font-size:clamp(25px,2.7vw,32px);line-height:1.28}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+/* bands */
+.band{padding:clamp(60px,7vw,108px) max(5vw,16px);border-top:1px solid var(--line2)}
+.band.alt{background:var(--bg2)}
+.wrap{max-width:1180px;margin:0 auto}
+.kick{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:22px;font-style:italic;color:var(--green)}
+.kick::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 2px rgba(255,216,74,.45)}
+.lead{font-size:clamp(22px,2.1vw,25px);line-height:1.5;max-width:31em}
+.sub{margin:clamp(48px,6vw,76px) 0 18px}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:18px}
+
+/* 2 · the question */
+.q-grid{display:grid;gap:clamp(30px,5vw,72px);align-items:center}
+.for{margin-top:26px;padding:22px 24px}
+.for p:last-child{margin:0}
+.pace{margin:0;padding:clamp(20px,3vw,34px)}
+.pace-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,30px)}
+.pace svg{width:100%;max-width:210px;margin:0 auto 14px;overflow:visible}
+.pace h3{font-size:24px;margin-bottom:4px}
+.pace .lbl{margin:0 0 4px}
+.pace-item p{font-size:19px;margin:0}
+.pace figcaption{margin-top:22px;padding-top:16px;border-top:1px solid var(--line2);font-size:19px;color:var(--dim)}
+@media (min-width:900px){.q-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+
+/* 3 · research */
+.ivs{border-top:1px solid var(--line2)}
+.iv-head{display:none}
+.iv{display:grid;gap:14px;padding:26px 0;border-bottom:1px solid var(--line2)}
+.iv .num{margin:0 0 2px;font-size:18px;font-style:italic;color:var(--brown)}
+.iv .said{margin:6px 0 0;font-style:italic;color:var(--dim)}
+.iv p{margin:0}
+.ring-list li{position:relative;padding-left:26px;margin-bottom:8px;max-width:34em}
+.ring-list li:last-child{margin-bottom:0}
+.ring-list li::before{content:"";position:absolute;left:2px;top:.5em;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--brown);box-shadow:inset 0 0 0 2.5px var(--bg),inset 0 0 0 4px var(--green)}
+@media (min-width:900px){
+  .iv-head,.iv{grid-template-columns:minmax(0,.9fr) minmax(0,1.05fr) minmax(0,1.45fr);gap:36px}
+  .iv-head{display:grid;padding:14px 0;border-bottom:1px solid var(--line2);font-size:18px;font-style:italic;color:var(--green)}
+  .iv .lbl{display:none}
+}
+.ex-grid{display:grid;gap:18px clamp(20px,4vw,56px);margin-top:clamp(48px,6vw,76px)}
+.ex-grid h3{margin-bottom:14px}
+@media (min-width:900px){.ex-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.tline{position:relative;padding-left:30px}
+.tline::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.tline li{position:relative;padding:2px 0 26px}
+.tline li:last-child{padding-bottom:0}
+.tline li::before{content:"";position:absolute;left:-29px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--brown);border:3px solid var(--bg)}
+.alt .tline li::before{border-color:var(--bg2)}
+.badge{display:inline-block;margin-bottom:6px;padding:3px 12px;border-radius:8px;background:var(--brown);color:#14100c;font-size:17px;font-weight:600}
+.tline h4{margin-bottom:4px}
+.tline p{margin:0}
+.from{display:block;margin-top:4px;font-size:17px;font-style:italic;color:var(--mute)}
+.board{display:grid;gap:18px;margin-top:8px}
+.theme{padding:22px}
+.theme h4{margin-bottom:2px}
+.theme > p{color:var(--dim);font-size:19px}
+.refs{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px}
+.ref{margin:0;width:min(100%,var(--w))}
+.ref img{width:100%;height:auto;border-radius:10px;background:#0e0b08}
+.ref figcaption{margin-top:9px;font-size:18px;line-height:1.4;color:var(--dim)}
+.arena{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:22px;border:1px dashed var(--line);border-radius:18px}
+.arena .btn{font-size:21px;padding:.2em 1em}
+.arena p{margin:0;font-size:18px;color:var(--dim)}
+.col{display:contents}
+.arena{order:1}
+@media (min-width:980px){
+  .board{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .refs{flex-direction:column;align-items:center}
+  .col{display:flex;flex-direction:column;gap:18px}
+  .col .arena{flex:1;justify-content:center;order:0}
+}
+
+/* 4 · ideas */
+.sketches{display:grid;gap:18px;margin-top:8px}
+@media (min-width:700px){.sketches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.sketches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sk{padding:26px 26px 24px}
+.sk .from{margin:0 0 6px}
+.sk h3{margin-bottom:10px}
+.sk p{font-size:19px;margin:0}
+.sk.pick{border-color:var(--gold);background:linear-gradient(160deg,rgba(255,216,74,.07),transparent 60%),var(--card)}
+.sk.pick .lbl{color:var(--gold)}
+
+/* editable placeholders: anything that still starts with "To add" */
+[data-edit].todo{display:block;max-width:none;padding:14px 18px;border:1.5px dashed var(--line);border-radius:12px;background:rgba(255,216,74,.035);color:var(--mute);font-style:italic}
+
+/* 5 · process: drawn like the app's timeline */
+.steps{position:relative;margin-top:34px;padding-left:34px}
+.steps::before{content:"";position:absolute;left:8px;top:18px;bottom:24px;width:2px;background:var(--line)}
+.step{position:relative;padding-bottom:clamp(34px,5vw,56px)}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:-34px;top:9px;width:18px;height:18px;border-radius:50%;background:var(--brown);border:4px solid var(--bg2)}
+.step.now::before{background:var(--gold);box-shadow:0 0 0 4px var(--bg2),0 0 18px 4px rgba(255,216,74,.5);border-color:var(--bg2)}
+.step > h3{margin-bottom:16px}
+.step-body{display:grid;gap:20px}
+@media (min-width:900px){.step-body{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
+.prompt{margin:0 0 20px;padding:16px 20px;background:var(--card2);border:1px solid var(--line2);border-radius:16px 16px 16px 4px;max-width:none}
+.changed{margin:0;max-width:none}
+.slot{position:relative;margin:0;border-radius:14px;overflow:hidden}
+.slot img{position:absolute;width:1px;height:1px;opacity:0}
+.slot.has img{position:static;width:100%;height:auto;opacity:1;border:1px solid var(--line2);border-radius:14px}
+.slot .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;padding:24px;border:1.5px dashed var(--line);border-radius:14px;background:rgba(255,216,74,.035);color:var(--mute);font-style:italic;text-align:center;font-size:19px}
+.slot.has .ph{display:none}
+.screens{display:grid;gap:16px}
+@media (min-width:700px){.screens{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.screens figure{margin:0}
+.screens img{width:100%;height:auto;border:1px solid var(--line2);border-radius:12px}
+.screens figcaption{margin-top:8px;font-size:18px;color:var(--dim);text-align:center}
+.step.now .step-body{grid-template-columns:minmax(0,1fr)}
+.step.now .step-text{display:grid;gap:0 28px}
+@media (min-width:900px){.step.now .step-text{grid-template-columns:repeat(2,minmax(0,1fr))}.step.now .prompt{margin:0}}
+
+/* 6 · the app */
+.player{max-width:1000px;margin:10px auto 0}
+.player video{width:100%;height:auto;aspect-ratio:1136/720;background:#000;border:1px solid var(--line2);border-radius:18px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 6px rgba(160,122,78,.08)}
+.try{display:flex;flex-direction:column;align-items:center;gap:10px;margin:26px 0 0;text-align:center}
+.try p{margin:0}
+.app-grid{display:grid;gap:18px;margin-top:clamp(40px,5vw,64px)}
+@media (min-width:900px){.app-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.feat{padding:clamp(22px,3vw,32px)}
+.feat h3{margin-bottom:14px}
+.feat dl{margin:0;display:grid;gap:16px}
+.feat dt{font-size:24px;font-weight:600}
+.feat dd{margin:2px 0 0;max-width:34em}
+.phone{display:none;padding:clamp(22px,3vw,32px);text-align:center}
+.phone .qr{width:min(100%,220px);margin:0 auto 18px;border-radius:12px}
+.phone h3{font-size:25px;margin-bottom:6px}
+.phone p{margin:0 auto 6px}
+@media (min-width:601px){.phone{display:block}}
+.explore{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.explore figure{margin:0;padding:14px 14px 18px}
+.tile{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:12px;background:var(--bg);overflow:hidden}
+.tile svg{width:44%;height:auto}
+.tile img.icon{width:46%;height:auto}
+.tile img.full{width:100%;height:100%;object-fit:contain}
+.tile .wm{font-size:clamp(36px,3.3vw,44px);font-weight:600;line-height:1}
+.explore figcaption{margin-top:12px;font-size:18px;line-height:1.4;color:var(--dim)}
+.explore figcaption b{display:block;color:var(--ink);font-size:21px}
+
+/* 7 · reflection and credits */
+.refl{display:grid;gap:18px}
+@media (min-width:760px){.refl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.refl article{padding:26px}
+.refl h3{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.refl h3 svg{width:26px;height:26px;flex:none}
+.refl p{margin:0}
+.credits{display:grid;gap:22px;margin-top:clamp(44px,5vw,64px);padding-top:clamp(30px,4vw,44px);border-top:1px solid var(--line2)}
+@media (min-width:900px){.credits{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.linkset{display:flex;flex-wrap:wrap;gap:10px}
+.credits p{color:var(--dim)}
+.credits h3{margin-bottom:10px}
+footer{padding:34px max(5vw,16px) 44px;border-top:1px solid var(--line2);text-align:center;color:var(--mute);font-size:18px}
+footer svg{width:40px;height:40px;margin:0 auto 10px}
+footer p{margin:0 auto 6px}
+footer a{color:var(--dim)}
+
+@media (max-width:600px){
+  body{font-size:19px}
+  html{scroll-padding-top:12px}
+  .btn{font-size:20px;padding:.2em 1em}
+  .actions .btn{flex:1 1 auto}
+  .arena{padding:16px}
+  .arena .btn{font-size:20px}
+  .tile{aspect-ratio:16/9}
+  .pace-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .steps{padding-left:26px}
+  .steps::before{left:5px}
+  .step::before{left:-27px;width:16px;height:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mark-lg .halo{animation:none}.btn{transition:none}}
 </style>
 </head>
 <body>
-<main>
-  <svg class="rings" viewBox="0 0 120 120" role="img" aria-label="Tree rings with one glowing gold dot">
+<a class="skip" href="#question">Skip to the content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 120 120">
     <circle cx="60" cy="60" r="52" fill="none" stroke="#a07a4e" stroke-width="4"/>
     <circle cx="60" cy="60" r="42" fill="none" stroke="#95854f" stroke-width="4"/>
     <circle cx="60" cy="60" r="32" fill="none" stroke="#8a914f" stroke-width="4"/>
     <circle cx="60" cy="60" r="22" fill="none" stroke="#7d9a4f" stroke-width="4"/>
     <circle cx="60" cy="60" r="12" fill="none" stroke="#7d9a4f" stroke-width="4"/>
     <circle cx="96.5" cy="23.5" r="6" fill="#ffd84a"/>
+  </symbol>
+  <symbol id="ext" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+  <nav class="nav" aria-label="Sections">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Tree Rings</a>
+    <div class="links">
+      <a href="#question">The Question</a>
+      <a href="#research">Research</a>
+      <a href="#ideas">Ideas</a>
+      <a href="#process">Process</a>
+      <a href="#app">The App</a>
+      <a href="#reflection">Reflection</a>
+    </div>
+  </nav>
+  <div class="bar" aria-hidden="true"><span></span></div>
+</header>
+
+<main>
+
+<!-- ============ 1. HERO ============ -->
+<section id="top" class="hero">
+  <svg class="trunk" viewBox="-780 -780 1560 1560" aria-hidden="true" focusable="false">
+    <circle r="65.9" fill="none" stroke="#a07a4e" stroke-opacity="0.331" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle r="72.0" fill="none" stroke="#a07a4e" stroke-opacity="0.327" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="76.1" fill="none" stroke="#6f5538" stroke-opacity="0.324" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="82.1" fill="none" stroke="#a07a4e" stroke-opacity="0.320" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="87.1" fill="none" stroke="#c49b68" stroke-opacity="0.317" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="99.0" fill="none" stroke="#a07a4e" stroke-opacity="0.308" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="113.0" fill="none" stroke="#6f5538" stroke-opacity="0.299" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="124.9" fill="none" stroke="#a07a4e" stroke-opacity="0.290" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle r="141.9" fill="none" stroke="#a07a4e" stroke-opacity="0.279" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="156.8" fill="none" stroke="#a07a4e" stroke-opacity="0.269" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="162.3" fill="none" stroke="#6f5538" stroke-opacity="0.266" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="168.3" fill="none" stroke="#a07a4e" stroke-opacity="0.262" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="172.1" fill="none" stroke="#a07a4e" stroke-opacity="0.260" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="177.4" fill="none" stroke="#c49b68" stroke-opacity="0.256" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="183.2" fill="none" stroke="#6f5538" stroke-opacity="0.252" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle r="187.8" fill="none" stroke="#a07a4e" stroke-opacity="0.250" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="204.0" fill="none" stroke="#a07a4e" stroke-opacity="0.240" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="221.4" fill="none" stroke="#a07a4e" stroke-opacity="0.229" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="237.4" fill="none" stroke="#6f5538" stroke-opacity="0.219" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="254.9" fill="none" stroke="#a07a4e" stroke-opacity="0.209" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="270.0" fill="none" stroke="#a07a4e" stroke-opacity="0.201" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="286.5" fill="none" stroke="#a07a4e" stroke-opacity="0.191" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle r="306.8" fill="none" stroke="#c49b68" stroke-opacity="0.180" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="318.7" fill="none" stroke="#a07a4e" stroke-opacity="0.174" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="323.8" fill="none" stroke="#a07a4e" stroke-opacity="0.172" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="327.4" fill="none" stroke="#a07a4e" stroke-opacity="0.170" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="332.7" fill="none" stroke="#6f5538" stroke-opacity="0.167" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="338.7" fill="none" stroke="#a07a4e" stroke-opacity="0.164" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="343.4" fill="none" stroke="#a07a4e" stroke-opacity="0.161" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle r="356.6" fill="none" stroke="#a07a4e" stroke-opacity="0.155" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="376.9" fill="none" stroke="#6f5538" stroke-opacity="0.145" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="383.3" fill="none" stroke="#c49b68" stroke-opacity="0.142" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="388.0" fill="none" stroke="#a07a4e" stroke-opacity="0.140" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="391.9" fill="none" stroke="#a07a4e" stroke-opacity="0.138" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="397.3" fill="none" stroke="#6f5538" stroke-opacity="0.136" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="403.1" fill="none" stroke="#a07a4e" stroke-opacity="0.133" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle r="407.6" fill="none" stroke="#a07a4e" stroke-opacity="0.131" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="411.3" fill="none" stroke="#a07a4e" stroke-opacity="0.129" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="415.3" fill="none" stroke="#6f5538" stroke-opacity="0.127" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="420.9" fill="none" stroke="#a07a4e" stroke-opacity="0.125" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="426.8" fill="none" stroke="#c49b68" stroke-opacity="0.122" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="431.0" fill="none" stroke="#a07a4e" stroke-opacity="0.121" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="436.2" fill="none" stroke="#6f5538" stroke-opacity="0.118" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle r="441.1" fill="none" stroke="#a07a4e" stroke-opacity="0.116" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="445.2" fill="none" stroke="#a07a4e" stroke-opacity="0.115" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="460.4" fill="none" stroke="#a07a4e" stroke-opacity="0.108" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="475.3" fill="none" stroke="#6f5538" stroke-opacity="0.102" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="490.2" fill="none" stroke="#a07a4e" stroke-opacity="0.097" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="503.9" fill="none" stroke="#a07a4e" stroke-opacity="0.092" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="524.6" fill="none" stroke="#c49b68" stroke-opacity="0.084" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle r="545.6" fill="none" stroke="#6f5538" stroke-opacity="0.077" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="556.8" fill="none" stroke="#a07a4e" stroke-opacity="0.074" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="569.7" fill="none" stroke="#a07a4e" stroke-opacity="0.070" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="590.6" fill="none" stroke="#a07a4e" stroke-opacity="0.064" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="602.0" fill="none" stroke="#6f5538" stroke-opacity="0.061" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="614.5" fill="none" stroke="#a07a4e" stroke-opacity="0.058" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="620.3" fill="none" stroke="#a07a4e" stroke-opacity="0.056" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle r="624.9" fill="none" stroke="#a07a4e" stroke-opacity="0.055" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="628.7" fill="none" stroke="#c49b68" stroke-opacity="0.054" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="632.9" fill="none" stroke="#a07a4e" stroke-opacity="0.053" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="649.9" fill="none" stroke="#a07a4e" stroke-opacity="0.050" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="664.7" fill="none" stroke="#a07a4e" stroke-opacity="0.047" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="670.7" fill="none" stroke="#6f5538" stroke-opacity="0.046" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="674.7" fill="none" stroke="#a07a4e" stroke-opacity="0.045" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle r="679.4" fill="none" stroke="#a07a4e" stroke-opacity="0.044" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="684.8" fill="none" stroke="#a07a4e" stroke-opacity="0.043" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="689.3" fill="none" stroke="#6f5538" stroke-opacity="0.042" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="695.0" fill="none" stroke="#c49b68" stroke-opacity="0.042" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="699.1" fill="none" stroke="#a07a4e" stroke-opacity="0.041" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="704.5" fill="none" stroke="#a07a4e" stroke-opacity="0.040" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="724.3" fill="none" stroke="#6f5538" stroke-opacity="0.038" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    <circle r="741.3" fill="none" stroke="#a07a4e" stroke-opacity="0.036" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="756.6" fill="none" stroke="#a07a4e" stroke-opacity="0.035" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+    <circle r="768.6" fill="none" stroke="#a07a4e" stroke-opacity="0.035" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <svg class="mark-lg" viewBox="0 0 120 120" role="img" aria-label="Tree Rings icon: five tree rings with a glowing gold dot">
+    <defs>
+      <radialGradient id="halo"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd84a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <use href="#mark"/>
+    <circle class="halo" cx="96.5" cy="23.5" r="17" fill="url(#halo)"/>
+    <circle cx="96.5" cy="23.5" r="6" fill="#ffd84a"/>
+    <circle cx="96.5" cy="23.5" r="2.6" fill="#fff3b0"/>
   </svg>
   <p class="course">DES 112</p>
-  <h1>Tree Rings</h1>
-  <p class="lead">One tree ring for every day. Watch today pass, look back at past days, and keep a timeline of memories and plans.</p>
-  <a class="btn" href="./app/">Open Demo</a>
-  <p class="note">This is a temporary home page. The full project documentation will be added here later.</p>
+  <h1 class="wordmark">Tree Rings</h1>
+  <p class="by">Designed by Kinyeung Huang</p>
+  <p class="pitch">Save one moment from your day, then tap a tree ring to look back on it.</p>
+  <div class="actions">
+    <a class="btn gold" href="https://des112-f26.github.io/des112-tree-rings/app/" target="_blank" rel="noopener">Live Demo <svg aria-hidden="true"><use href="#ext"/></svg></a>
+    <a class="btn" href="https://github.com/des112-f26/des112-tree-rings" target="_blank" rel="noopener">GitHub Repo <svg aria-hidden="true"><use href="#ext"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ 2. THE QUESTION ============ -->
+<section id="question" class="band">
+  <div class="wrap q-grid">
+    <div>
+      <p class="kick">The question</p>
+      <h2>Why does time feel different?</h2>
+      <p class="lead">Why can an hour of drawing feel shorter than fifteen minutes of waiting? I wanted to understand how people experience time during everyday activities.</p>
+      <div class="card for">
+        <p class="lbl">Who I designed for</p>
+        <p>I designed Tree Rings for students who get to the end of a busy week and wonder where the days went. Each ring gives them a place to save something they want to remember.</p>
+      </div>
+    </div>
+    <figure class="card pace">
+      <div class="pace-row">
+        <div class="pace-item">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Tree rings packed close together">
+            <defs><radialGradient id="h5"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset=".5" stop-color="#ffd84a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="100" cy="100" r="86" fill="none" stroke="#a07a4e" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="81" fill="none" stroke="#9e7c4e" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="76" fill="none" stroke="#9b7e4e" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="71" fill="none" stroke="#99804e" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="66" fill="none" stroke="#97834e" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="61" fill="none" stroke="#94854e" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="56" fill="none" stroke="#92874e" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="51" fill="none" stroke="#90894e" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="46" fill="none" stroke="#8d8b4f" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="41" fill="none" stroke="#8b8d4f" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="36" fill="none" stroke="#898f4f" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="31" fill="none" stroke="#86914f" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="26" fill="none" stroke="#84944f" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="21" fill="none" stroke="#82964f" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="16" fill="none" stroke="#7f984f" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="11" fill="none" stroke="#7d9a4f" stroke-width="2.4"/>
+            <circle cx="160.8" cy="39.2" r="17" fill="url(#h5)"/>
+            <circle cx="160.8" cy="39.2" r="6" fill="#ffd84a"/>
+          </svg>
+          <p class="lbl">Fast · rings closer</p>
+          <p>An hour of drawing felt like ten minutes.</p>
+        </div>
+        <div class="pace-item">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Tree rings spaced far apart">
+            <defs><radialGradient id="h15"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset=".5" stop-color="#ffd84a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="100" cy="100" r="86" fill="none" stroke="#a07a4e" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="71" fill="none" stroke="#99804e" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="56" fill="none" stroke="#92874e" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="41" fill="none" stroke="#8b8d4f" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="26" fill="none" stroke="#84944f" stroke-width="2.4"/>
+            <circle cx="100" cy="100" r="11" fill="none" stroke="#7d9a4f" stroke-width="2.4"/>
+            <circle cx="160.8" cy="39.2" r="17" fill="url(#h15)"/>
+            <circle cx="160.8" cy="39.2" r="6" fill="#ffd84a"/>
+          </svg>
+          <p class="lbl">Slow · rings wider</p>
+          <p>Fifteen minutes at the bus stop felt long.</p>
+        </div>
+      </div>
+      <figcaption>The app uses the same rule: fast days pull the rings closer together, and slow days spread them wider apart.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 3. RESEARCH ============ -->
+<section id="research" class="band alt">
+  <div class="wrap">
+    <p class="kick">Research</p>
+    <h2>What I learned from five interviews</h2>
+    <p class="lead">I interviewed five people about how they experience time. One student spent an hour working on a poster, but it felt like only ten minutes. Another person said that waiting fifteen minutes for a bus felt long. These two stories gave me the idea to let people record what they were doing and what stood out to them that day.</p>
+
+    <h3 class="sub">Five user interviews</h3>
+    <div class="ivs">
+      <div class="iv-head" aria-hidden="true"><span>Who I talked to</span><span>What I asked</span><span>What I learned</span></div>
+
+      <article class="iv">
+        <div><p class="num">Interview 1</p><h4>Design student</h4><p class="said">I wanted to make one more change</p></div>
+        <div><p class="lbl">What I asked</p><p>When you were working on your poster, how long did it feel like you had been working before you checked your phone?</p></div>
+        <div><p class="lbl">What I learned</p><ul class="ring-list">
+          <li>They said a change to the title of their poster would take 10 minutes. They changed the color and font and moved the title.</li>
+          <li>They looked at their phone and realized it had been an hour. It still felt like 10 minutes.</li>
+        </ul></div>
+      </article>
+
+      <article class="iv">
+        <div><p class="num">Interview 2</p><h4>Student with a job</h4><p class="said">The last 20 minutes</p></div>
+        <div><p class="lbl">What I asked</p><p>At the milk tea shop, how did the last 20 minutes of your shift feel compared to the busy part?</p></div>
+        <div><p class="lbl">What I learned</p><ul class="ring-list">
+          <li>While working at the milk tea shop, they felt time flew by when there were customers.</li>
+          <li>The last 20 minutes dragged. They looked at the clock twice, and it was 8:40 both times.</li>
+        </ul></div>
+      </article>
+
+      <article class="iv">
+        <div><p class="num">Interview 3</p><h4>Someone who rides the bus</h4><p class="said">I waited longer</p></div>
+        <div><p class="lbl">What I asked</p><p>How did time feel while you were waiting for the bus compared to when you were talking to your friend on the ride home?</p></div>
+        <div><p class="lbl">What I learned</p><ul class="ring-list">
+          <li>They missed the bus after school. The 15 minutes until the next bus felt longer because they were staring down the road.</li>
+          <li>On the way home they were talking to a friend and almost missed their stop.</li>
+        </ul></div>
+      </article>
+
+      <article class="iv">
+        <div><p class="num">Interview 4</p><h4>International student</h4><p class="said">It’s my mother’s morning</p></div>
+        <div><p class="lbl">What I asked</p><p>When you called your mom in China, what were you both doing, and how long did the call feel?</p></div>
+        <div><p class="lbl">What I learned</p><ul class="ring-list">
+          <li>After dinner they called their mother in China. They were washing their plate while she was making breakfast.</li>
+          <li>The call felt like 10 minutes. When they looked at their phone, it had been close to an hour.</li>
+        </ul></div>
+      </article>
+
+      <article class="iv">
+        <div><p class="num">Interview 5</p><h4>Someone who enjoys fishing</h4><p class="said">I know when it’s getting late</p></div>
+        <div><p class="lbl">What I asked</p><p>When you go fishing, what makes the wait feel long, and how do you know when it’s getting late?</p></div>
+        <div><p class="lbl">What I learned</p><ul class="ring-list">
+          <li>They kept looking at their fishing line, which made it feel like it took forever to get a fish.</li>
+          <li>Their friend started talking about something. They realized it was late when they couldn’t see their fishing line.</li>
+        </ul></div>
+      </article>
+    </div>
+
+    <div class="ex-grid">
+      <div>
+        <h3>Five examples of cultural time</h3>
+        <p>Each example comes from one interview. Together they show the everyday places where people read time: in class, at work, at the bus stop, at the family table and outside.</p>
+      </div>
+      <ol class="tline">
+        <li><span class="badge">Design classes</span><h4>There are many changes</h4><p>The student could recall their hour by the changes they made to their poster. In their mind, they only made one more change.</p><span class="from">From interview 1</span></li>
+        <li><span class="badge">Jobs</span><h4>The last customer</h4><p>When the last customer left, the shift started to feel longer. While there were drinks to make, the student wasn’t paying attention to the time.</p><span class="from">From interview 2</span></li>
+        <li><span class="badge">Taking the bus</span><h4>It’s always 15 minutes</h4><p>After missing the bus, they were aware of every minute at the bus stop. They didn’t notice the time passing while riding.</p><span class="from">From interview 3</span></li>
+        <li><span class="badge">Family</span><h4>Meal times</h4><p>Meal times showed how far apart they were from each other. They were having dinner while their mother was having breakfast.</p><span class="from">From interview 4</span></li>
+        <li><span class="badge">Outside</span><h4>Knowing when it’s getting late</h4><p>They knew it was late because they could not see their fishing line. They used the light to decide when to go home.</p><span class="from">From interview 5</span></li>
+      </ol>
+    </div>
+
+    <h3 class="sub">From my Are.na board</h3>
+    <p>The reference images I collected, grouped by theme.</p>
+    <div class="board">
+      <div class="col">
+        <section class="card theme" aria-label="Theme: rings you can count">
+          <h4>Rings you can count</h4>
+          <p>Time that leaves a mark you can read later.</p>
+          <div class="refs">
+            <figure class="ref" style="--w:310px"><img src="assets/arena/tree-rings.jpg" width="310" height="177" loading="lazy" alt="Cross-section of a tree trunk showing many growth rings."><figcaption>A tree grows one ring each year, so you can count its age. Tree Rings gives every day a ring.</figcaption></figure>
+          </div>
+        </section>
+        <div class="arena">
+          <a class="btn gold big" href="https://are.na/ui-ux-uc-davis-v4s7pns60my/time-kinyeung-huang" target="_blank" rel="noopener">View my full Are.na board <svg aria-hidden="true"><use href="#ext"/></svg></a>
+          <p>Every image I collected, with a link to its source. The images belong to their creators.</p>
+        </div>
+      </div>
+      <section class="card theme" aria-label="Theme: small parts add up">
+        <h4>Small parts add up</h4>
+        <p>Many small moves make one hour, like the poster’s “one more change.”</p>
+        <div class="refs">
+          <figure class="ref" style="--w:310px"><img src="assets/arena/clock-wall.jpg" width="310" height="170" loading="lazy" alt="A wall of small round white clocks whose black hands line up to form large digits."><figcaption>Many small clocks turn together to show one time.</figcaption></figure>
+          <figure class="ref" style="--w:259px"><img src="assets/arena/clock-gears.jpg" width="259" height="309" loading="lazy" alt="Brass clock gears behind a bent, mirror-polished metal triangle."><figcaption>Clock gears are usually hidden. Here they are out in the open.</figcaption></figure>
+        </div>
+      </section>
+      <section class="card theme" aria-label="Theme: watching time pass">
+        <h4>Watching time pass</h4>
+        <p>When you watch every minute, time slows down, like at the bus stop.</p>
+        <div class="refs">
+          <figure class="ref" style="--w:261px"><img src="assets/arena/airport-clock.jpg" width="261" height="307" loading="lazy" alt="A large clock hanging in an airport hall, with a man inside the clock face holding the minute hand."><figcaption>In this airport clock, a man inside seems to move the hands, one minute at a time.</figcaption></figure>
+          <figure class="ref" style="--w:310px"><img src="assets/arena/watch-face.jpg" width="310" height="125" loading="lazy" alt="Three watch faces showing 02:37, with color rising through the numbers as the seconds pass."><figcaption>Color fills the numbers as the seconds pass, so you can watch time fill up.</figcaption></figure>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. IDEAS ============ -->
+<section id="ideas" class="band">
+  <div class="wrap">
+    <p class="kick">Ideas</p>
+    <h2>Five sketches</h2>
+    <p class="lead">Each sketch is a short written idea, and each one grew out of one interview.</p>
+    <div class="sketches">
+      <article class="card sk">
+        <p class="from">From interview 1 · Design student</p>
+        <h3>One More Change</h3>
+        <p>I want to show how quickly 10 minutes can become 1 hour when I’m designing something. I will have a poster in the center with tree rings surrounding it, and each ring represents a change I made to the design. If I press Next, you will see my poster transform from the original sketch to its final product. A time below the poster will show how long each change took.</p>
+      </article>
+      <article class="card sk">
+        <p class="from">From interview 2 · Student with a job</p>
+        <h3>Changing Rings</h3>
+        <p>I would create a ring for every hour of my shift at the milk tea shop. During rush hour there would be many small lines, one for each order we made, and slow hours would have fewer lines. You could click on any ring to see how many orders we made. I think it’s interesting how two hours can take the same amount of time but feel different.</p>
+      </article>
+      <article class="card sk">
+        <p class="from">From interview 3 · Someone who rides the bus</p>
+        <h3>Takes Forever</h3>
+        <p>There would be two circles: one says “Waiting for the bus” and the other says “Talking on the bus.” You could click each one to see how long you thought it was. Then it shows the real time, so you can see how long it really took. This idea came from the girl who talked to her friend and almost missed her stop.</p>
+      </article>
+      <article class="card sk">
+        <p class="from">From interview 4 · International student</p>
+        <h3>Calling Home</h3>
+        <p>I would have two clocks that look like tree rings, one in California and one in China. When I press “Call home,” a point appears on each clock to show the time. Under my clock it says “After dinner,” and under my mom’s it says “Making breakfast.” This is how I would show calling my mom back home.</p>
+      </article>
+      <article class="card sk">
+        <p class="from">From interview 5 · Someone who enjoys fishing</p>
+        <h3>When to Stop Fishing</h3>
+        <p>I would place a fishing line through the tree rings, with three buttons under it labeled Afternoon, Sunset and Dusk. Each button changes the lighting in the picture. Once it gets dark, the fishing line is hard to see. I liked this idea because some days you just know it’s dark out.</p>
+      </article>
+      <article class="card sk pick">
+        <p class="lbl">My choice</p>
+        <h3>Which one I chose, and why</h3>
+        <p data-edit>I chose One More Change because I liked how each ring showed a small step in the poster design. In the final app, I changed each ring to represent one day. This lets students save a moment from any part of their day and find it again later.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. PROCESS ============ -->
+<section id="process" class="band alt">
+  <div class="wrap">
+    <p class="kick">Process</p>
+    <h2>How I designed by writing</h2>
+    <p class="lead">I described what I wanted in a prompt, looked at the version that came back, and asked for small changes. Each step shows a key prompt, the version it made, and what changed.</p>
+    <a class="btn" href="https://claude.ai/share/04a58a4d-0ebb-4431-a0ed-5eb1a339a1bf" target="_blank" rel="noopener">Read my Claude conversation <svg aria-hidden="true"><use href="#ext"/></svg></a>
+
+    <!-- EDIT: in each step, replace the "To add" text with your real prompt and what changed.
+         Screenshots: save them as assets/process/version-1.png and version-2.png and they appear by themselves.
+         Need another step? Copy one whole <li class="step"> ... </li> block. -->
+    <ol class="steps">
+      <li class="step">
+        <h3>Version 1</h3>
+        <div class="step-body">
+          <div class="step-text">
+            <p class="lbl">Key prompt</p>
+            <p class="prompt" data-edit>To add: paste the prompt you wrote for this version.</p>
+            <p class="lbl">What changed</p>
+            <p class="changed" data-edit>To add: what this version looked like, in one or two sentences.</p>
+          </div>
+          <figure class="slot">
+            <img src="assets/process/version-1.png" alt="Tree Rings, version 1">
+            <figcaption class="ph"><span>To add: a screenshot of this version. Save it as <code>assets/process/version-1.png</code> and it appears here.</span></figcaption>
+          </figure>
+        </div>
+      </li>
+      <li class="step">
+        <h3>Version 2</h3>
+        <div class="step-body">
+          <div class="step-text">
+            <p class="lbl">Key prompt</p>
+            <p class="prompt" data-edit>To add: paste the prompt you wrote for this version.</p>
+            <p class="lbl">What changed</p>
+            <p class="changed" data-edit>To add: what changed from version 1, in one or two sentences.</p>
+          </div>
+          <figure class="slot">
+            <img src="assets/process/version-2.png" alt="Tree Rings, version 2">
+            <figcaption class="ph"><span>To add: a screenshot of this version. Save it as <code>assets/process/version-2.png</code> and it appears here.</span></figcaption>
+          </figure>
+        </div>
+      </li>
+      <li class="step now">
+        <h3>Final version</h3>
+        <div class="step-body">
+          <div class="step-text">
+            <div><p class="lbl">Key prompt</p><p class="prompt" data-edit>To add: paste the prompt you wrote for the final version.</p></div>
+            <div><p class="lbl">What changed</p><p class="changed" data-edit>To add: what changed in the final version, in one or two sentences.</p></div>
+          </div>
+          <div class="screens">
+            <figure><img src="assets/screens/now.jpg" width="1136" height="687" loading="lazy" alt="Now page: a large disc of tree rings with hours 00, 06, 12 and 18 around it, a glowing gold dot near the top, and the time 01:53 with today’s progress."><figcaption>Now</figcaption></figure>
+            <figure><img src="assets/screens/days.jpg" width="1136" height="687" loading="lazy" alt="Days page: Sunday, November 29, ring 29 of 30, with a note box and buttons asking if yesterday felt fast, normal or slow."><figcaption>Days</figcaption></figure>
+            <figure><img src="assets/screens/timeline.jpg" width="1136" height="687" loading="lazy" alt="Timeline page: memories and plans from November 9 to December 30, with today marked Now in gold."><figcaption>Timeline</figcaption></figure>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 6. THE APP ============ -->
+<section id="app" class="band">
+  <div class="wrap">
+    <p class="kick">The app</p>
+    <h2>See Tree Rings in action</h2>
+    <div class="player">
+      <video controls playsinline preload="metadata" poster="assets/demo-poster.jpg" width="1136" height="720" aria-label="Screen recording of the Tree Rings app">
+        <source src="assets/tree-rings-demo.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="assets/tree-rings-demo.mp4">Open the video file</a>.
+      </video>
+    </div>
+    <div class="try">
+      <a class="btn gold big" href="https://des112-f26.github.io/des112-tree-rings/app/" target="_blank" rel="noopener">Try Tree Rings <svg aria-hidden="true"><use href="#ext"/></svg></a>
+      <p class="small">Screen recording · 1 min 27 s</p>
+    </div>
+
+    <div class="app-grid">
+      <div class="card feat">
+        <h3>What you can do</h3>
+        <dl>
+          <div><dt>Now</dt><dd>Each ring is one day, and a gold light moves around today’s ring like a clock hand. Save a moment, watch a whole day pass in 12 seconds, or test how long 10 seconds feels.</dd></div>
+          <div><dt>Days</dt><dd>Click a ring to open that day and add a note. Then say if the day felt fast, normal or slow: fast days pull the rings closer, slow days spread them wider.</dd></div>
+          <div><dt>Timeline</dt><dd>Memories and plans sit on one line. Tap an event to see how far it is from today.</dd></div>
+        </dl>
+      </div>
+      <aside class="card phone" aria-label="Open the demo on a phone">
+        <svg class="qr" viewBox="-4 -4 41 41" role="img" aria-label="QR code that opens the Tree Rings demo" shape-rendering="crispEdges"><rect x="-4" y="-4" width="41" height="41" fill="#f3e7d1"/><path fill="#14100c" d="M0 0h7v1h-7zM9 0h1v1h-1zM12 0h1v1h-1zM16 0h1v1h-1zM19 0h6v1h-6zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM15 1h2v1h-2zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM21 2h2v1h-2zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h2v1h-2zM18 3h2v1h-2zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h2v1h-2zM14 4h3v1h-3zM20 4h4v1h-4zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h4v1h-4zM14 5h1v1h-1zM19 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM11 7h1v1h-1zM16 7h1v1h-1zM18 7h4v1h-4zM23 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM10 8h1v1h-1zM12 8h3v1h-3zM17 8h1v1h-1zM19 8h1v1h-1zM23 8h1v1h-1zM26 8h5v1h-5zM1 9h5v1h-5zM7 9h1v1h-1zM9 9h1v1h-1zM13 9h1v1h-1zM17 9h5v1h-5zM23 9h2v1h-2zM26 9h2v1h-2zM29 9h4v1h-4zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h2v1h-2zM9 10h1v1h-1zM13 10h5v1h-5zM20 10h1v1h-1zM25 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM7 11h3v1h-3zM12 11h2v1h-2zM16 11h7v1h-7zM24 11h2v1h-2zM28 11h4v1h-4zM0 12h3v1h-3zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h2v1h-2zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM24 12h2v1h-2zM27 12h3v1h-3zM1 13h1v1h-1zM5 13h1v1h-1zM8 13h2v1h-2zM15 13h1v1h-1zM17 13h2v1h-2zM23 13h1v1h-1zM26 13h1v1h-1zM30 13h3v1h-3zM1 14h1v1h-1zM3 14h1v1h-1zM5 14h2v1h-2zM8 14h4v1h-4zM13 14h1v1h-1zM15 14h2v1h-2zM18 14h1v1h-1zM20 14h3v1h-3zM25 14h7v1h-7zM1 15h3v1h-3zM9 15h5v1h-5zM15 15h1v1h-1zM18 15h5v1h-5zM24 15h4v1h-4zM30 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM5 16h4v1h-4zM11 16h1v1h-1zM14 16h2v1h-2zM17 16h1v1h-1zM19 16h1v1h-1zM22 16h2v1h-2zM25 16h1v1h-1zM27 16h3v1h-3zM32 16h1v1h-1zM1 17h1v1h-1zM5 17h1v1h-1zM7 17h2v1h-2zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM19 17h2v1h-2zM23 17h2v1h-2zM26 17h2v1h-2zM29 17h4v1h-4zM0 18h3v1h-3zM5 18h3v1h-3zM9 18h1v1h-1zM11 18h1v1h-1zM15 18h2v1h-2zM18 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM27 18h2v1h-2zM30 18h1v1h-1zM0 19h2v1h-2zM8 19h3v1h-3zM12 19h1v1h-1zM15 19h1v1h-1zM19 19h7v1h-7zM27 19h6v1h-6zM0 20h1v1h-1zM6 20h4v1h-4zM13 20h1v1h-1zM18 20h2v1h-2zM22 20h1v1h-1zM24 20h1v1h-1zM28 20h2v1h-2zM0 21h1v1h-1zM7 21h1v1h-1zM9 21h2v1h-2zM12 21h5v1h-5zM19 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h2v1h-2zM6 22h1v1h-1zM9 22h2v1h-2zM12 22h1v1h-1zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM3 23h2v1h-2zM7 23h2v1h-2zM10 23h2v1h-2zM16 23h1v1h-1zM21 23h1v1h-1zM23 23h2v1h-2zM30 23h3v1h-3zM0 24h2v1h-2zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h5v1h-5zM17 24h1v1h-1zM24 24h5v1h-5zM8 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM16 25h4v1h-4zM21 25h4v1h-4zM28 25h1v1h-1zM30 25h3v1h-3zM0 26h7v1h-7zM9 26h2v1h-2zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h2v1h-2zM14 27h1v1h-1zM16 27h9v1h-9zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h4v1h-4zM16 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h2v1h-2zM12 29h4v1h-4zM18 29h8v1h-8zM28 29h2v1h-2zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM15 30h4v1h-4zM23 30h2v1h-2zM26 30h2v1h-2zM29 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM13 31h1v1h-1zM15 31h1v1h-1zM18 31h1v1h-1zM21 31h1v1h-1zM23 31h1v1h-1zM25 31h2v1h-2zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h2v1h-2zM11 32h1v1h-1zM13 32h3v1h-3zM17 32h2v1h-2zM20 32h1v1h-1zM23 32h3v1h-3zM27 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1z"/></svg>
+        <h3>Open it on your phone</h3>
+        <p>Point your phone’s camera at the code to open the live demo.</p>
+        <p class="small">des112-f26.github.io/des112-tree-rings/app</p>
+      </aside>
+    </div>
+
+    <h3 class="sub">Icon and wordmark explorations</h3>
+    <div class="explore">
+      <figure class="card">
+        <div class="tile"><svg role="img" aria-label="Simple Tree Rings mark"><use href="#mark"/></svg></div>
+        <figcaption><b>Simple mark</b>Five rings, from bark brown outside to leaf green inside, with one gold dot for “now.”</figcaption>
+      </figure>
+      <figure class="card">
+        <div class="tile" style="background:#201811"><img class="icon" src="assets/explore/app-icon.png" width="512" height="512" loading="lazy" alt="Tree Rings app icon: nine glowing rings on a dark rounded square."></div>
+        <figcaption><b>App icon</b>Nine rings with a glowing dot, made for phone home screens.</figcaption>
+      </figure>
+      <figure class="card">
+        <div class="tile"><img class="full" src="assets/explore/title-card.jpg" width="861" height="455" loading="lazy" alt="Title card: the ring icon, DES 112, and Tree Rings in Georgia, with the line One tree ring for every day."></div>
+        <figcaption><b>First lockup</b>Icon, course and wordmark on my temporary home page, set in Georgia.</figcaption>
+      </figure>
+      <figure class="card">
+        <div class="tile"><span class="wm">Tree Rings</span></div>
+        <figcaption><b>Wordmark</b>Cormorant Garamond, the same typeface the app uses.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. REFLECTION AND CREDITS ============ -->
+<section id="reflection" class="band alt">
+  <div class="wrap">
+    <p class="kick">Reflection and credits</p>
+    <h2>What I learned</h2>
+    <div class="refl">
+      <article class="card">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#7d9a4f" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#7d9a4f" stroke-width="2"/></svg>What worked</h3>
+        <p>The rings gave a nice visual picture of days adding up.</p>
+      </article>
+      <article class="card">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#a07a4e" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#a07a4e" stroke-width="2"/></svg>What did not</h3>
+        <p>I wasn’t sure where to place the note once someone picks a day.</p>
+      </article>
+      <article class="card">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#86694b" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#86694b" stroke-width="2"/><circle cx="19" cy="5" r="3" fill="#ffd84a"/></svg>What I would do next</h3>
+        <p>With more time, I’d have students add something to the tree each day for about a week. Then I’d see which days they want to revisit, and how easily they can find them.</p>
+      </article>
+      <article class="card">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#dccaa6" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#dccaa6" stroke-width="2"/></svg>How I used AI</h3>
+        <p>This was my first time using Claude.ai. I used it to help me organize my Tree Rings project into a website. I learned how to describe what I wanted in a prompt and ask for small changes.</p>
+      </article>
+    </div>
+
+    <div class="credits">
+      <div>
+        <h3>Links</h3>
+        <p class="small" style="margin-bottom:12px">Everything from this project in one place.</p>
+        <div class="linkset">
+          <a class="btn gold" href="https://des112-f26.github.io/des112-tree-rings/app/" target="_blank" rel="noopener">Live Demo <svg aria-hidden="true"><use href="#ext"/></svg></a>
+          <a class="btn" href="https://github.com/des112-f26/des112-tree-rings" target="_blank" rel="noopener">GitHub Repo <svg aria-hidden="true"><use href="#ext"/></svg></a>
+          <a class="btn" href="https://are.na/ui-ux-uc-davis-v4s7pns60my/time-kinyeung-huang" target="_blank" rel="noopener">Are.na Board <svg aria-hidden="true"><use href="#ext"/></svg></a>
+          <a class="btn" href="https://claude.ai/share/04a58a4d-0ebb-4431-a0ed-5eb1a339a1bf" target="_blank" rel="noopener">Claude Conversation <svg aria-hidden="true"><use href="#ext"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3>Credits</h3>
+        <p>Designed by Kinyeung Huang for DES 112. Thank you to the five people who shared how time feels to them.</p>
+        <p>Reference images come from my Are.na board and belong to their original creators. The app and this website are set in Cormorant Garamond.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer>
+  <svg aria-hidden="true"><use href="#mark"/></svg>
+  <p>Tree Rings · Designed by Kinyeung Huang · DES 112</p>
+  <p><a href="#top">Back to the top</a></p>
+</footer>
+
+<script>
+{
+  // Placeholders: any [data-edit] text that still starts with "To add" gets the dashed box.
+  for (const el of document.querySelectorAll('[data-edit]')) {
+    el.classList.toggle('todo', /^\s*To add/i.test(el.textContent));
+  }
+
+  // Process screenshots: show the image once the file exists, otherwise keep the "To add" box.
+  for (const fig of document.querySelectorAll('.slot')) {
+    const img = fig.querySelector('img');
+    const show = () => { if (img.naturalWidth) fig.classList.add('has'); };
+    if (img.complete) show(); else img.addEventListener('load', show);
+  }
+
+  // Top bar: gold progress line and the current section.
+  const bar = document.querySelector('.bar span');
+  const links = [...document.querySelectorAll('.links a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+    let cur = -1;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+}
+</script>
 </body>
 </html>
